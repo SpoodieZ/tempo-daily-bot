@@ -6,6 +6,10 @@ from utils import tempo_post, send_telegram
 WEATHER_URL = "https://openweather.mpp.paywithlocus.com/openweather/current-weather"
 AQI_URL = "https://openweather.mpp.paywithlocus.com/openweather/air-quality"
 
+# Ho Chi Minh City coordinates
+LAT = 10.8231
+LON = 106.6297
+
 WEATHER_EMOJI = {
     "Thunderstorm": "⛈", "Drizzle": "🌦", "Rain": "🌧", "Snow": "❄️",
     "Clear": "☀️", "Clouds": "☁️", "Mist": "🌫", "Fog": "🌫",
@@ -16,7 +20,7 @@ AQI_LABEL = {1: "Tốt 🟢", 2: "Khá 🟡", 3: "Trung bình 🟠", 4: "Xấu �
 
 
 def main():
-    raw = tempo_post(WEATHER_URL, {"city": "Ho Chi Minh City", "units": "metric"})
+    raw = tempo_post(WEATHER_URL, {"lat": LAT, "lon": LON, "units": "metric"})
     w = json.loads(raw)
 
     temp = round(w["main"]["temp"])
@@ -27,7 +31,7 @@ def main():
     wind = w["wind"]["speed"]
     emoji = WEATHER_EMOJI.get(main_w, "🌤")
 
-    aqi_raw = tempo_post(AQI_URL, {"city": "Ho Chi Minh City"})
+    aqi_raw = tempo_post(AQI_URL, {"lat": LAT, "lon": LON})
     aqi_data = json.loads(aqi_raw)
     aqi_val = aqi_data["list"][0]["main"]["aqi"]
     aqi_text = AQI_LABEL.get(aqi_val, "N/A")
