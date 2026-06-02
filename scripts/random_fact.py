@@ -19,8 +19,7 @@ def main():
         }]
     }
     raw = tempo_post(PERPLEXITY_URL, body)
-    data = json.loads(raw)
-    content = data["choices"][0]["message"]["content"]
+    content = json.loads(raw)["data"]["choices"][0]["message"]["content"]
 
     msg = f"💡 <b>Fact của ngày hôm nay</b>\n\n{content}"
     send_telegram(msg)

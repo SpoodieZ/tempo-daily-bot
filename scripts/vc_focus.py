@@ -21,8 +21,7 @@ def main():
         }]
     }
     raw = tempo_post(PERPLEXITY_URL, body)
-    data = json.loads(raw)
-    content = data["choices"][0]["message"]["content"]
+    content = json.loads(raw)["data"]["choices"][0]["message"]["content"]
 
     msg = f"🏦 <b>VC đang focus lĩnh vực nào?</b>\n\n{content}"
     if len(msg) > 4000:

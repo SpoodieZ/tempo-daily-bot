@@ -21,7 +21,7 @@ AQI_LABEL = {1: "Tốt 🟢", 2: "Khá 🟡", 3: "Trung bình 🟠", 4: "Xấu �
 
 def main():
     raw = tempo_post(WEATHER_URL, {"lat": LAT, "lon": LON, "units": "metric"})
-    w = json.loads(raw)
+    w = json.loads(raw)["data"]
 
     temp = round(w["main"]["temp"])
     feels = round(w["main"]["feels_like"])
@@ -32,7 +32,7 @@ def main():
     emoji = WEATHER_EMOJI.get(main_w, "🌤")
 
     aqi_raw = tempo_post(AQI_URL, {"lat": LAT, "lon": LON})
-    aqi_data = json.loads(aqi_raw)
+    aqi_data = json.loads(aqi_raw)["data"]
     aqi_val = aqi_data["list"][0]["main"]["aqi"]
     aqi_text = AQI_LABEL.get(aqi_val, "N/A")
 
