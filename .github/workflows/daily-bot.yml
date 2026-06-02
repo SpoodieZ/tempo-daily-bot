@@ -42,6 +42,8 @@ jobs:
           mkdir -p ~/.tempo/wallet
           echo '${{ secrets.TEMPO_KEYS_TOML }}' > ~/.tempo/wallet/keys.toml
           printf '[rpc]\n[telemetry]\nenabled = false\n' > ~/.tempo/config.toml
+      - name: Pre-install tempo-request
+        run: ~/.tempo/bin/tempo request --help > /dev/null || true
       - name: Verify wallet
         run: ~/.tempo/bin/tempo wallet -t whoami
       - name: Run weather script
@@ -65,6 +67,8 @@ jobs:
           mkdir -p ~/.tempo/wallet
           echo '${{ secrets.TEMPO_KEYS_TOML }}' > ~/.tempo/wallet/keys.toml
           printf '[rpc]\n[telemetry]\nenabled = false\n' > ~/.tempo/config.toml
+      - name: Pre-install tempo-request
+        run: ~/.tempo/bin/tempo request --help > /dev/null || true
       - name: Verify wallet
         run: ~/.tempo/bin/tempo wallet -t whoami
       - name: Run fact script
@@ -88,6 +92,8 @@ jobs:
           mkdir -p ~/.tempo/wallet
           echo '${{ secrets.TEMPO_KEYS_TOML }}' > ~/.tempo/wallet/keys.toml
           printf '[rpc]\n[telemetry]\nenabled = false\n' > ~/.tempo/config.toml
+      - name: Pre-install tempo-request
+        run: ~/.tempo/bin/tempo request --help > /dev/null || true
       - name: Verify wallet
         run: ~/.tempo/bin/tempo wallet -t whoami
       - name: Run funding script
@@ -111,6 +117,8 @@ jobs:
           mkdir -p ~/.tempo/wallet
           echo '${{ secrets.TEMPO_KEYS_TOML }}' > ~/.tempo/wallet/keys.toml
           printf '[rpc]\n[telemetry]\nenabled = false\n' > ~/.tempo/config.toml
+      - name: Pre-install tempo-request
+        run: ~/.tempo/bin/tempo request --help > /dev/null || true
       - name: Verify wallet
         run: ~/.tempo/bin/tempo wallet -t whoami
       - name: Run vc script

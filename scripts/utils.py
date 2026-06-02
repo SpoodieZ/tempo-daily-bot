@@ -3,7 +3,6 @@ import json
 import os
 import urllib.request
 
-
 TEMPO = os.path.expanduser("~/.tempo/bin/tempo")
 TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
@@ -11,12 +10,13 @@ TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
 def tempo_post(url, body):
     result = subprocess.run(
-        [TEMPO, "request", "-t", "-X", "POST", "--json", json.dumps(body), url],
+        [TEMPO, "request", "-j", "-X", "POST", "--json", json.dumps(body), url],
         capture_output=True, text=True
     )
+    output = result.stdout.strip() or result.stderr.strip()
     if result.returncode != 0:
-        raise RuntimeError(f"tempo request failed: {result.stderr}")
-    return result.stdout
+        raise RuntimeError(f"tempo request failed (rc={result.returncode}): {output}")
+    return output
 
 
 def send_telegram(message):
