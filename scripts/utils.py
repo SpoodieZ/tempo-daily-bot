@@ -1,11 +1,29 @@
 import subprocess
 import json
 import os
+import re
 import urllib.request
 
 TEMPO = os.path.expanduser("~/.tempo/bin/tempo")
 TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+
+
+def md_to_html(text):
+    # Remove citation numbers like [1], [2][3]
+    text = re.sub(r'\[\d+\]', '', text)
+    # Convert **bold** to <b>bold</b>
+    text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
+    # Remove markdown tables (lines starting with |)
+    text = re.sub(r'^\|.+\|$', '', text, flags=re.MULTILINE)
+    text = re.sub(r'^\|[-:| ]+\|$', '', text, flags=re.MULTILINE)
+    # Remove leftover *italic* or single *
+    text = re.sub(r'\*(.+?)\*', r'\1', text)
+    # Remove ### headings markers, keep text
+    text = re.sub(r'^#{1,4}\s*', '', text, flags=re.MULTILINE)
+    # Collapse 3+ blank lines to 2
+    text = re.sub(r'\n{3,}', '\n\n', text)
+    return text.strip()
 
 
 def tempo_post(url, body):

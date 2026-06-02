@@ -1,7 +1,7 @@
 import json
 import sys
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from utils import tempo_post, send_telegram
+from utils import tempo_post, send_telegram, md_to_html
 
 PERPLEXITY_URL = "https://perplexity.mpp.paywithlocus.com/perplexity/chat"
 
@@ -12,16 +12,20 @@ def main():
         "messages": [{
             "role": "user",
             "content": (
-                "Liệt kê 5-8 thương vụ gọi vốn (funding rounds) nổi bật nhất trong 24-48 giờ qua "
-                "trong lĩnh vực crypto, Web3, AI hoặc tech startup. "
-                "Với mỗi thương vụ cho biết: tên công ty, số tiền, vòng gọi vốn, lĩnh vực, quỹ đầu tư chính. "
-                "Viết bằng tiếng Việt, dùng emoji, trình bày rõ ràng. "
-                "Nếu không có tin mới trong 24h thì lấy trong 72h gần nhất."
+                "Liệt kê 5-7 thương vụ gọi vốn nổi bật nhất trong 24-72 giờ qua "
+                "trong lĩnh vực crypto, Web3, AI hoặc tech startup.\n\n"
+                "Trình bày mỗi thương vụ theo dạng:\n"
+                "🏢 Tên công ty — Số tiền — Vòng (Seed/A/B...)\n"
+                "📌 Lĩnh vực: ...\n"
+                "💼 Quỹ dẫn đầu: ...\n\n"
+                "Yêu cầu: viết bằng tiếng Việt, KHÔNG dùng bảng, KHÔNG dùng **bold**, "
+                "KHÔNG có số trích dẫn [1][2], ngắn gọn rõ ràng."
             )
         }]
     }
     raw = tempo_post(PERPLEXITY_URL, body)
     content = json.loads(raw)["data"]["choices"][0]["message"]["content"]
+    content = md_to_html(content)
 
     msg = f"💰 <b>Funding Rounds mới nhất</b>\n\n{content}"
     if len(msg) > 4000:
