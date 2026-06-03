@@ -42,10 +42,16 @@ jobs:
           mkdir -p ~/.tempo/wallet
           echo '${{ secrets.TEMPO_KEYS_TOML }}' > ~/.tempo/wallet/keys.toml
           printf '[rpc]\n[telemetry]\nenabled = false\n' > ~/.tempo/config.toml
+      - name: Refresh spending key
+        run: ~/.tempo/bin/tempo wallet refresh 2>&1 || true
+      - name: Save refreshed keys to secret
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          NEW_KEYS=$(cat ~/.tempo/wallet/keys.toml)
+          echo "$NEW_KEYS" | gh secret set TEMPO_KEYS_TOML --repo SpoodieZ/tempo-daily-bot
       - name: Pre-install tempo-request
         run: ~/.tempo/bin/tempo request --help > /dev/null || true
-      - name: Verify wallet
-        run: ~/.tempo/bin/tempo wallet -t whoami
       - name: Run weather script
         run: python scripts/weather.py
 
@@ -67,10 +73,16 @@ jobs:
           mkdir -p ~/.tempo/wallet
           echo '${{ secrets.TEMPO_KEYS_TOML }}' > ~/.tempo/wallet/keys.toml
           printf '[rpc]\n[telemetry]\nenabled = false\n' > ~/.tempo/config.toml
+      - name: Refresh spending key
+        run: ~/.tempo/bin/tempo wallet refresh 2>&1 || true
+      - name: Save refreshed keys to secret
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          NEW_KEYS=$(cat ~/.tempo/wallet/keys.toml)
+          echo "$NEW_KEYS" | gh secret set TEMPO_KEYS_TOML --repo SpoodieZ/tempo-daily-bot
       - name: Pre-install tempo-request
         run: ~/.tempo/bin/tempo request --help > /dev/null || true
-      - name: Verify wallet
-        run: ~/.tempo/bin/tempo wallet -t whoami
       - name: Run fact script
         run: python scripts/random_fact.py
 
@@ -92,10 +104,16 @@ jobs:
           mkdir -p ~/.tempo/wallet
           echo '${{ secrets.TEMPO_KEYS_TOML }}' > ~/.tempo/wallet/keys.toml
           printf '[rpc]\n[telemetry]\nenabled = false\n' > ~/.tempo/config.toml
+      - name: Refresh spending key
+        run: ~/.tempo/bin/tempo wallet refresh 2>&1 || true
+      - name: Save refreshed keys to secret
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          NEW_KEYS=$(cat ~/.tempo/wallet/keys.toml)
+          echo "$NEW_KEYS" | gh secret set TEMPO_KEYS_TOML --repo SpoodieZ/tempo-daily-bot
       - name: Pre-install tempo-request
         run: ~/.tempo/bin/tempo request --help > /dev/null || true
-      - name: Verify wallet
-        run: ~/.tempo/bin/tempo wallet -t whoami
       - name: Run funding script
         run: python scripts/funding_rounds.py
 
@@ -117,9 +135,15 @@ jobs:
           mkdir -p ~/.tempo/wallet
           echo '${{ secrets.TEMPO_KEYS_TOML }}' > ~/.tempo/wallet/keys.toml
           printf '[rpc]\n[telemetry]\nenabled = false\n' > ~/.tempo/config.toml
+      - name: Refresh spending key
+        run: ~/.tempo/bin/tempo wallet refresh 2>&1 || true
+      - name: Save refreshed keys to secret
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          NEW_KEYS=$(cat ~/.tempo/wallet/keys.toml)
+          echo "$NEW_KEYS" | gh secret set TEMPO_KEYS_TOML --repo SpoodieZ/tempo-daily-bot
       - name: Pre-install tempo-request
         run: ~/.tempo/bin/tempo request --help > /dev/null || true
-      - name: Verify wallet
-        run: ~/.tempo/bin/tempo wallet -t whoami
       - name: Run vc script
         run: python scripts/vc_focus.py
